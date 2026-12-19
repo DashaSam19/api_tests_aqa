@@ -6,7 +6,12 @@ from utils.logger import logger
 
 class UserService:
     def __init__(self):
+        if not BASE_URL:
+            logger.critical("BASE_URL is not configured")
+            raise ValueError("BASE_URL is not configured")
+
         self.base_url = BASE_URL
+
 
     def _log_response(self, response, operation: str):
         if response.status_code >= 500:
